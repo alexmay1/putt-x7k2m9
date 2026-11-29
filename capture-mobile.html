@@ -19,11 +19,11 @@
     <div class="page">
         <p class="eyebrow">On the green</p>
         <h1>Scan check</h1>
-        <p class="lede">Open a Polycam PLY here before you leave. This page stays on the phone. Nothing is uploaded.</p>
+        <p class="lede">Open a PLY from LiDARo or similar before you leave. This page stays on the phone. Nothing is uploaded.</p>
 
         <div class="step" id="step-upload">
             <h2><span class="step-number">1</span>Open the scan</h2>
-            <p>Export PLY from Polycam, then choose the file. Binary PLY is fine.</p>
+            <p>Export a PLY from LiDARo or similar, then choose the file. Binary PLY is fine.</p>
             <label class="btn btn-primary btn-block" id="upload-btn">Choose PLY file
                 <input type="file" id="file-input">
             </label>
@@ -35,7 +35,7 @@
                 <ul>
                     <li>Walk from the ball to the hole, slowly</li>
                     <li>Cross the putt a second time</li>
-                    <li>Export PLY from Polycam</li>
+                    <li>Export a PLY from LiDARo</li>
                 </ul>
             </div>
         </div>
@@ -72,7 +72,7 @@
         </div>
     </div>
     <script>
-        // Local Safari fixes: binary Polycam PLY, real 0-height cells, file picker, samples.
+        // Local Safari fixes: binary LiDARo PLY, real 0-height cells, file picker, samples.
         // Build: 2026-10-18 ground-plane verdict fix
         var PLY_TYPES = {
             char: 1, int8: 1, uchar: 1, uint8: 1,
@@ -121,7 +121,7 @@
                 } else if (inVertex && line.indexOf('property ') === 0) {
                     var pp = line.split(/\s+/);
                     if (pp[1] === 'list') {
-                        throw new Error('This PLY is a mesh face list, not a point cloud. In Polycam choose Point Cloud, then PLY.');
+                        throw new Error('This PLY is a mesh face list, not a point cloud. Export a point-cloud PLY from LiDARo or similar.');
                     }
                     props.push({ type: pp[1], name: pp[2] });
                 }
@@ -189,7 +189,7 @@
                     );
                 }
             } else {
-                throw new Error('Unsupported PLY format: ' + format + '. Export binary or ASCII PLY from Polycam.');
+                throw new Error('Unsupported PLY format: ' + format + '. Export binary or ASCII PLY from LiDARo or similar.');
             }
             return points;
         }
@@ -648,7 +648,7 @@
                 resultDiv.innerHTML =
                     '<strong>Error processing scan.</strong><br>' +
                     err.message + '<br>' +
-                    'Try exporting from Polycam again.';
+                    'Try exporting from LiDARo again.';
             }
         }
 

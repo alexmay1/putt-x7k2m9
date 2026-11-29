@@ -1,7 +1,7 @@
 // PuttGuide app shell. Bump VERSION when shipping so old caches are dropped.
 // HTML, CSS, and JS are network-first, so an online phone picks up a new deploy
 // on the next open. The cache is the offline copy.
-const VERSION = '20261129-2';
+const VERSION = '20261129-3';
 const CACHE = 'puttguide-' + VERSION;
 
 const FILES = [

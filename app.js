@@ -2,7 +2,7 @@
 // VERSION must match sw.js so a new deploy replaces the offline cache.
 (function () {
   'use strict';
-  var VERSION = '20261129-2';
+  var VERSION = '20261129-3';
 
   function svg(inner) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
@@ -56,7 +56,7 @@
       icon: ICONS.scan,
       eyebrow: 'Before you leave the green',
       title: 'Check the scan, then aim',
-      body: 'Open a Polycam PLY in Scan and confirm it is actually the green. Aim the putt in Green, and open Aim when you want the line on the grass. Add PuttGuide to your Home Screen from Safari’s Share menu.'
+      body: 'Open a PLY from LiDARo or similar in Scan and confirm it is actually the green. Aim the putt in Green, and open Aim when you want the line on the grass. Add PuttGuide to your Home Screen from Safari’s Share menu.'
     }
   ];
 
