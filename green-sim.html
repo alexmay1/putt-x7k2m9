@@ -2,372 +2,103 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0c100e">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>PuttGuide - 3D Green Simulator</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0a0a;
-            color: white;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-        }
-
-        #app {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-
-        header {
-            background: rgba(0, 0, 0, 0.9);
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(34, 197, 94, 0.3);
-        }
-
-        header h1 {
-            font-size: 18px;
-            font-weight: bold;
-            color: #22c55e;
-        }
-
-        .badge {
-            background: rgba(34, 197, 94, 0.2);
-            color: #22c55e;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        #canvas-container {
-            flex: 1;
-            position: relative;
-            overflow: hidden;
-            background: #1a1a1a;
-        }
-
-        #green-canvas {
-            width: 100%;
-            height: 100%;
-            cursor: crosshair;
-            touch-action: none;
-        }
-
-        #info-overlay {
-            position: absolute;
-            top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.8);
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            pointer-events: none;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-        }
-
-        #controls {
-            background: rgba(0, 0, 0, 0.95);
-            padding: 16px;
-            max-height: 50vh;
-            overflow-y: auto;
-            border-top: 1px solid rgba(34, 197, 94, 0.3);
-        }
-
-        .control-section {
-            margin-bottom: 14px;
-        }
-
-        .section-title {
-            font-size: 11px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.5);
-            margin-bottom: 8px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-primary {
-            background: #22c55e;
-            color: white;
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.8);
-            color: white;
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .preset-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
-        }
-
-        .preset-btn {
-            padding: 10px 6px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 6px;
-            color: white;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 11px;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .preset-btn.active {
-            background: rgba(34, 197, 94, 0.3);
-            border-color: #22c55e;
-        }
-
-        .slider-control {
-            margin-bottom: 12px;
-        }
-
-        .slider-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            font-size: 12px;
-        }
-
-        .slider-value {
-            color: #22c55e;
-            font-weight: 600;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            height: 6px;
-            border-radius: 3px;
-            background: rgba(255, 255, 255, 0.15);
-            outline: none;
-            -webkit-appearance: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #22c55e;
-            cursor: pointer;
-        }
-
-        input[type="range"]::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #22c55e;
-            cursor: pointer;
-            border: none;
-        }
-
-        .distance-display {
-            background: rgba(34, 197, 94, 0.15);
-            padding: 10px;
-            border-radius: 8px;
-            text-align: center;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-        }
-
-        .distance-value {
-            font-size: 22px;
-            font-weight: bold;
-            color: #22c55e;
-        }
-
-        .distance-label {
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.6);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .legend {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 11px;
-            padding: 8px;
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 6px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .legend-color {
-            width: 16px;
-            height: 16px;
-            border-radius: 3px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .disclaimer {
-            background: rgba(255, 200, 0, 0.1);
-            border: 1px solid rgba(255, 200, 0, 0.3);
-            padding: 8px;
-            border-radius: 6px;
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.3;
-            margin-top: 8px;
-        }
-
-        #controls::-webkit-scrollbar {
-            width: 0px;
-        }
-        .preset-btn.wide { grid-column: span 3; padding: 12px 6px; font-size: 12px; }
-        .preset-btn.real { border-color: rgba(100, 200, 255, 0.5); }
-        .preset-btn.real.active { background: rgba(100, 200, 255, 0.25); border-color: #64c8ff; }
-        .green-info { font-size: 11px; color: rgba(255,255,255,0.75); line-height: 1.4; margin-top: 8px; }
-        .green-info b { color: #64c8ff; }
-        #toast { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85);
-                 padding: 8px 14px; border-radius: 8px; font-size: 12px; pointer-events: none; display: none;
-                 border: 1px solid rgba(251, 191, 36, 0.5); max-width: 90%; text-align: center; }
-    </style>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PuttGuide">
+    <title>PuttGuide</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="stylesheet" href="app.css">
+    <script>try{if(localStorage.getItem('puttguide.onboarded')!=='1')document.documentElement.classList.add('needs-onboarding');}catch(e){}</script>
 </head>
-<body>
+<body data-tab="green">
     <div id="app">
-        <header>
-            <h1>🏌️ Green Simulator</h1>
-            <span class="badge" id="header-badge">3D Contour View</span>
+        <header class="sim-top">
+            <div>
+                <h1>Green</h1>
+                <span class="badge" id="header-badge">Practice</span>
+            </div>
         </header>
 
         <div id="canvas-container">
             <canvas id="green-canvas"></canvas>
-            <div id="info-overlay">Tap to place hole and ball</div>
+            <div id="info-overlay">Choose Hole or Ball, then tap the green</div>
             <div id="toast"></div>
         </div>
 
+        <div class="dock">
+            <div class="readout" id="distance-section">
+                <div class="stat">
+                    <div class="k">Distance</div>
+                    <div class="v" id="distance-value">—</div>
+                    <div class="s" id="distance-sub"></div>
+                </div>
+                <div class="stat">
+                    <div class="k">Break</div>
+                    <div class="v" id="break-value">—</div>
+                    <div class="s" id="break-sub"></div>
+                </div>
+                <div class="stat">
+                    <div class="k">Slope</div>
+                    <div class="v" id="hill-value">—</div>
+                    <div class="s" id="hill-sub"></div>
+                </div>
+                <div class="stat">
+                    <div class="k">Aim offset</div>
+                    <div class="v" id="aim-value">—</div>
+                    <div class="s" id="aim-sub"></div>
+                </div>
+            </div>
+            <div class="line-legend" id="line-legend" aria-label="Make lines"></div>
+            <div class="btn-row">
+                <button class="btn btn-secondary" id="place-hole-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19c1.4-4.2 3.2-6.5 6-6.5S16.6 14.8 18 19"/><path d="M12 12.5V5"/><path d="M12 5h5l-1.1 1.8L17 8.6H12"/></svg>
+                    <span>Hole</span>
+                </button>
+                <button class="btn btn-secondary" id="place-ball-btn" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/></svg>
+                    <span>Ball</span>
+                </button>
+                <button class="btn btn-quiet" id="reset-btn" type="button">Reset</button>
+            </div>
+            <div class="slider-control">
+                <div class="slider-label">
+                    <span id="power-label">Medium</span>
+                    <span class="slider-value" id="power-value">Medium</span>
+                </div>
+                <input type="range" id="power-slider" min="0" max="100" value="50" aria-label="Putt pace">
+            </div>
+            <div class="slider-control">
+                <div class="slider-label">
+                    <span>Stimp</span>
+                    <span class="slider-value" id="stimp-value">10</span>
+                </div>
+                <input type="range" id="stimp-slider" min="6" max="14" step="0.5" value="10" aria-label="Green speed, Stimpmeter">
+            </div>
+            <button class="btn btn-primary btn-block" id="ar-view-btn" type="button">See this putt in the camera</button>
+            <button class="btn btn-quiet btn-block" id="sheet-toggle" type="button">Greens and display</button>
+        </div>
+
         <div id="controls">
-            <!-- Marker Placement -->
-            <div class="control-section">
-                <div class="btn-group">
-                    <button class="btn btn-primary" id="place-hole-btn">🚩 Hole</button>
-                    <button class="btn btn-primary" id="place-ball-btn">⚪ Ball</button>
-                    <button class="btn btn-danger" id="reset-btn">🔄 Reset</button>
-                </div>
-                <button class="btn btn-primary" id="ar-view-btn" style="width:100%;margin-top:8px;background:#22c55e;color:#000;font-weight:800">📷 See this putt in the camera (AR view)</button>
-            </div>
-
-            <!-- Distance -->
-            <div class="control-section" id="distance-section" style="display: none;">
-                <div class="distance-display">
-                    <div class="distance-label">Putt Distance</div>
-                    <div class="distance-value" id="distance-value">0.0m</div>
-                </div>
-            </div>
-
-            <!-- Green choice -->
             <div class="control-section">
                 <div class="section-title">Green</div>
                 <div class="preset-grid" id="preset-grid"></div>
-                <input type="file" id="scan-file" style="display:none">
+                <input type="file" id="scan-file">
                 <div class="green-info" id="green-info"></div>
             </div>
-
-            <!-- Putt Physics -->
             <div class="control-section">
-                <div class="section-title">Putt Power / Speed</div>
-                <div class="slider-control">
-                    <div class="slider-label">
-                        <span id="power-label">Medium</span>
-                        <span class="slider-value" id="power-value">50%</span>
-                    </div>
-                    <input type="range" id="power-slider" min="0" max="100" value="50">
+                <div class="section-title">Display</div>
+                <div class="btn-row">
+                    <button class="btn btn-secondary" id="toggle-contours-btn" type="button">Hide contours</button>
+                    <button class="btn btn-secondary" id="toggle-line-btn" type="button">Hide lines</button>
+                    <button class="btn btn-secondary" id="fit-view-btn" type="button">Whole green</button>
                 </div>
-                <div class="slider-control">
-                    <div class="slider-label">
-                        <span>Green speed (Stimpmeter)</span>
-                        <span class="slider-value" id="stimp-value">10</span>
-                    </div>
-                    <input type="range" id="stimp-slider" min="6" max="14" step="0.5" value="10">
-                </div>
-                <div class="legend">
-                    <div class="legend-item">
-                        <span style="color: #ef4444;">●</span>
-                        <span>Soft (more break)</span>
-                    </div>
-                    <div class="legend-item">
-                        <span style="color: #22c55e;">●</span>
-                        <span>Hard (holds line)</span>
-                    </div>
-                </div>
+                <p class="fine">Pinch to zoom. Drag to move the green.</p>
             </div>
-
-            <!-- Visualization -->
-            <div class="control-section">
-                <div class="section-title">Visualization</div>
-                <div class="btn-group">
-                    <button class="btn btn-secondary" id="toggle-contours-btn">Hide Contours</button>
-                    <button class="btn btn-secondary" id="toggle-line-btn">Hide Line</button>
-                    <button class="btn btn-secondary" id="fit-view-btn">⤢ Whole green</button>
-                </div>
-                <div class="green-info">Pinch to zoom, drag to move the green.</div>
-            </div>
-
-            <!-- Height Legend -->
-            <div class="control-section">
-                <div class="section-title">Elevation</div>
-                <div class="legend">
-                    <div class="legend-item"><div class="legend-color" style="background: #1a4d2e;"></div><span>Low</span></div>
-                    <div class="legend-item"><div class="legend-color" style="background: #2d5a3d;"></div><span>↑</span></div>
-                    <div class="legend-item"><div class="legend-color" style="background: #4a7c59;"></div><span>↑</span></div>
-                    <div class="legend-item"><div class="legend-color" style="background: #6b9f78;"></div><span>High</span></div>
-                    <div class="legend-item"><span style="color:#fff;">➜</span><span>Downhill</span></div>
-                </div>
-            </div>
-
             <div class="disclaimer" id="disclaimer"></div>
         </div>
     </div>
@@ -878,14 +609,130 @@
             };
         }
 
+        const PACE_LINES = [
+            { power: 25, name: 'Soft', color: '#ff7a45' },
+            { power: 50, name: 'Medium', color: '#e6b450' },
+            { power: 80, name: 'Hard', color: '#3ecf8e' }
+        ];
+        let multiKey = '';
+        let multiSols = {};
+        let multiToken = 0;
+
+        function activePace() {
+            let best = PACE_LINES[0];
+            for (const pace of PACE_LINES) {
+                if (Math.abs(pace.power - puttPower) < Math.abs(best.power - puttPower)) best = pace;
+            }
+            return best;
+        }
+
+        function multiKeyNow() {
+            if (!ballMarker || !holeMarker || !selectedPreset) return '';
+            return [selectedPreset.id, ballMarker.x.toFixed(3), ballMarker.z.toFixed(3), holeMarker.x.toFixed(3), holeMarker.z.toFixed(3), stimp].join('|');
+        }
+
+        function ensureMulti() {
+            const key = multiKeyNow();
+            if (!key) { multiKey = ''; multiSols = {}; multiToken++; return; }
+            if (key !== multiKey) { multiKey = key; multiSols = {}; multiToken++; }
+            const token = multiToken;
+            const active = activePace().power;
+            if (!multiSols[active]) multiSols[active] = solveAimAngle(ballMarker, holeMarker, active);
+            const missing = PACE_LINES.map(pace => pace.power).filter(power => power !== active && !multiSols[power]);
+            if (!missing.length || ensureMulti.busy === token) return;
+            ensureMulti.busy = token;
+            const queue = missing.slice();
+            const step = () => {
+                if (token !== multiToken) return;
+                const power = queue.shift();
+                if (power === undefined) {
+                    if (ensureMulti.busy === token) ensureMulti.busy = 0;
+                    updateReadout();
+                    render();
+                    return;
+                }
+                if (!multiSols[power]) multiSols[power] = solveAimAngle(ballMarker, holeMarker, power);
+                updateReadout();
+                render();
+                setTimeout(step, 0);
+            };
+            setTimeout(step, 0);
+        }
+
+        function updateLegend() {
+            const el = document.getElementById('line-legend');
+            if (!el) return;
+            if (!ballMarker || !holeMarker) { el.innerHTML = ''; return; }
+            const active = activePace().power;
+            el.innerHTML = PACE_LINES.map(pace => {
+                const sol = multiSols[pace.power];
+                let note = '';
+                if (sol && sol.missed) note = ' · no make';
+                else if (sol && sol.aimOffset < 0.03) note = ' · straight';
+                else if (sol) {
+                    const inches = Math.round(sol.aimOffset / 0.0254);
+                    const side = sol.offsetDir === 'L' ? 'L' : (sol.offsetDir === 'R' ? 'R' : '');
+                    note = ' · ' + inches + ' in' + (side ? ' ' + side : '');
+                }
+                return '<span class="lg' + (pace.power === active ? ' on' : '') + '"><i style="background:' + pace.color + '"></i>' + pace.name + note + '</span>';
+            }).join('');
+        }
+
+        function updateReadout() {
+            const has = !!(ballMarker && holeMarker);
+            const distEl = document.getElementById('distance-value');
+            const distSub = document.getElementById('distance-sub');
+            const breakEl = document.getElementById('break-value');
+            const breakSub = document.getElementById('break-sub');
+            const hillEl = document.getElementById('hill-value');
+            const hillSub = document.getElementById('hill-sub');
+            const aimEl = document.getElementById('aim-value');
+            const aimSub = document.getElementById('aim-sub');
+            const pace = activePace();
+            const roll = paceForPower(pace.power);
+            document.getElementById('power-label').textContent = pace.name + ' · ' + (roll < 0.12 ? 'dies at the cup' : 'rolls ~' + roll.toFixed(1) + ' m past');
+            document.getElementById('power-value').textContent = pace.name;
+            if (!has) {
+                distEl.textContent = '—'; distSub.textContent = '';
+                breakEl.textContent = '—'; breakSub.textContent = '';
+                hillEl.textContent = '—'; hillSub.textContent = '';
+                aimEl.textContent = '—'; aimSub.textContent = '';
+                updateLegend();
+                return;
+            }
+            const dist = distance(ballMarker, holeMarker);
+            distEl.textContent = dist.toFixed(1) + ' m';
+            distSub.textContent = (dist / 0.3048).toFixed(0) + ' ft';
+            const dh = (getHeight(holeMarker.x, holeMarker.z) - getHeight(ballMarker.x, ballMarker.z)) * 100;
+            if (Math.abs(dh) < 1) { hillEl.textContent = 'Level'; hillSub.textContent = 'along the putt'; }
+            else if (dh > 0) { hillEl.textContent = Math.round(dh) + ' cm'; hillSub.textContent = 'uphill'; }
+            else { hillEl.textContent = Math.round(-dh) + ' cm'; hillSub.textContent = 'downhill'; }
+            const sol = multiSols[pace.power];
+            if (!sol) {
+                breakEl.textContent = '…'; breakSub.textContent = '';
+                aimEl.textContent = '…'; aimSub.textContent = 'solving';
+            } else if (sol.missed) {
+                breakEl.textContent = '—'; breakSub.textContent = '';
+                aimEl.textContent = sol.runsOff ? 'Off green' : 'No make';
+                aimSub.textContent = 'this pace';
+            } else if (sol.aimOffset < 0.03) {
+                breakEl.textContent = 'None'; breakSub.textContent = 'straight';
+                aimEl.textContent = '0 in'; aimSub.textContent = 'at the hole';
+            } else {
+                const side = sol.offsetDir === 'L' ? 'Left' : (sol.offsetDir === 'R' ? 'Right' : 'Outside');
+                const inches = sol.aimOffset / 0.0254;
+                const cups = sol.aimOffset / 0.108;
+                breakEl.textContent = side; breakSub.textContent = 'of the hole';
+                aimEl.textContent = Math.round(inches) + ' in';
+                aimSub.textContent = cups.toFixed(1) + ' cups';
+            }
+            updateLegend();
+        }
+
         function getSolution() {
             if (!ballMarker || !holeMarker) return null;
-            const key = [selectedPreset.id, ballMarker.x, ballMarker.z, holeMarker.x, holeMarker.z, puttPower, stimp].join('|');
-            if (key !== lastSolutionKey) {
-                lastSolution = solveAimAngle(ballMarker, holeMarker, puttPower);
-                lastSolutionKey = key;
-            }
-            return lastSolution;
+            ensureMulti();
+            return multiSols[activePace().power] || null;
         }
 
         // ============================================
@@ -979,7 +826,7 @@
             off.height = Math.max(1, Math.round(canvasHeight * dpr));
             const c = off.getContext('2d');
             c.setTransform(dpr, 0, 0, dpr, 0, 0);
-            c.fillStyle = '#141414';
+            c.fillStyle = '#101614';
             c.fillRect(0, 0, canvasWidth, canvasHeight);
             const S = sampleGreenGrid();
             const v = viewTransform();
@@ -997,8 +844,11 @@
                     const t = (S.h[i] - hmin) / range;
                     const grad = getGradient(x + S.dx / 2, z + S.dz / 2);
                     const slope = Math.hypot(grad.x, grad.z);
-                    const shade = Math.max(0.55, 1 - slope * 3);
-                    let R = (26 + t * 81) * shade, Gc = (77 + t * 82) * shade, B = (46 + t * 74) * shade;
+                    const shade = Math.max(0.72, 1 - slope * 2.2);
+                    const stripe = (Math.floor((z - S.z0) / Math.max(S.dz * 4, 0.55)) & 1) ? 0.94 : 1;
+                    const sun = 0.9 + 0.14 * (1 - col / Math.max(1, S.cols - 1));
+                    const kLight = shade * stripe * sun;
+                    let R = (18 + t * 96) * kLight, Gc = (62 + t * 92) * kLight, B = (40 + t * 36) * kLight;
                     c.fillStyle = `rgb(${R | 0}, ${Gc | 0}, ${B | 0})`;
                     c.fillRect(sx, sy, cw + 0.6, ch + 0.6);
                 }
@@ -1049,17 +899,17 @@
                         }
                     }
                     if (major) {
-                        c.strokeStyle = 'rgba(255, 255, 255, 0.15)'; c.lineWidth = 3; c.stroke();
-                        c.strokeStyle = 'rgba(255, 255, 255, 0.45)'; c.lineWidth = 1.5; c.stroke();
+                        c.strokeStyle = 'rgba(244, 236, 214, 0.16)'; c.lineWidth = 2.5; c.stroke();
+                        c.strokeStyle = 'rgba(244, 236, 214, 0.55)'; c.lineWidth = 1.25; c.stroke();
                     } else {
-                        c.strokeStyle = 'rgba(255, 255, 255, 0.2)'; c.lineWidth = 1; c.stroke();
+                        c.strokeStyle = 'rgba(244, 236, 214, 0.28)'; c.lineWidth = 1; c.stroke();
                     }
                 }
                 // Downhill arrows (fall line), about every 0.8 m on screen-size greens.
                 const spacing = Math.max(0.5, Math.round((Math.min(S.cols * S.dx, S.rows * S.dz) / 9) * 2) / 2);
                 const b = selectedPreset.kind === 'grid' ? selectedPreset.bounds : greenBounds();
-                c.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-                c.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                c.strokeStyle = 'rgba(244, 236, 214, 0.42)';
+                c.fillStyle = 'rgba(244, 236, 214, 0.5)';
                 c.lineWidth = 1.5;
                 for (let z = b.z0 + spacing / 2; z < b.z1; z += spacing) {
                     for (let x = b.x0 + spacing / 2; x < b.x1; x += spacing) {
@@ -1081,10 +931,16 @@
                 }
             }
             // Scale bar
-            c.fillStyle = 'rgba(255,255,255,0.7)';
-            c.fillRect(12, canvasHeight - 18, v.s, 3);
-            c.font = '10px sans-serif'; c.textAlign = 'left';
-            c.fillText('1 m', 12, canvasHeight - 23);
+            const vg = c.createRadialGradient(canvasWidth * 0.5, canvasHeight * 0.4, canvasWidth * 0.15, canvasWidth * 0.5, canvasHeight * 0.55, canvasWidth * 0.75);
+            vg.addColorStop(0, 'rgba(0,0,0,0)');
+            vg.addColorStop(1, 'rgba(0,0,0,0.2)');
+            c.fillStyle = vg;
+            c.fillRect(0, 0, canvasWidth, canvasHeight);
+            c.fillStyle = 'rgba(244, 241, 234, 0.8)';
+            c.fillRect(14, canvasHeight - 16, Math.max(8, v.s), 2);
+            c.font = '600 10px -apple-system, BlinkMacSystemFont, sans-serif';
+            c.textAlign = 'left';
+            c.fillText('1 m', 14, canvasHeight - 20);
             return off;
         }
 
@@ -1101,237 +957,87 @@
             const r = viewZoom / bgView.z;
             ctx.save();
             ctx.setTransform(r * dpr, 0, 0, r * dpr, (viewPanX - bgView.x * r) * dpr, (viewPanY - bgView.y * r) * dpr);
-            ctx.fillStyle = '#141414';
+            ctx.fillStyle = '#101614';
             if (r !== 1 || viewPanX !== bgView.x || viewPanY !== bgView.y) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.restore(); }
             ctx.drawImage(bgCanvas, 0, 0, bgCanvas.width / dpr, bgCanvas.height / dpr);
             ctx.restore();
         }
 
         function renderPuttLine() {
-            // SOLVE for aim that sinks the putt
-            const solution = getSolution();
-            if (!solution) return;
-            const sinkPath = solution.sinkPath;
-            const naivePath = solution.naivePath;
-            
-            // Log solution for debugging
-            if (window.logSolution) {
-                const overrunDist = solution.overrunPath ? 
-                    distance(holeMarker, solution.overrunPath[solution.overrunPath.length - 1]) : 0;
-                console.log('Aim solution:', {
-                    aimOffset: solution.aimOffset.toFixed(2) + 'm ' + solution.offsetDir,
-                    aimAngleDeg: (solution.aimAngle * 180 / Math.PI).toFixed(1) + '°',
-                    captureSpeed: solution.captureSpeed ? solution.captureSpeed.toFixed(2) + ' m/s' : 'N/A',
-                    overrun: overrunDist > 0 ? overrunDist.toFixed(1) + 'm past' : 'die at cup',
-                    sinkPathPoints: sinkPath.length
-                });
+            const active = activePace();
+            const ready = PACE_LINES
+                .map(pace => ({ pace, sol: multiSols[pace.power] }))
+                .filter(item => item.sol && !item.sol.missed && item.sol.sinkPath && item.sol.sinkPath.length > 1);
+            const drawPath = (pts, color, width) => {
+                const screens = pts.map(worldToScreen);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.strokeStyle = 'rgba(8, 12, 10, 0.45)';
+                ctx.lineWidth = width + 2.5;
+                ctx.beginPath();
+                ctx.moveTo(screens[0].x, screens[0].y + 1);
+                for (let i = 1; i < screens.length; i++) ctx.lineTo(screens[i].x, screens[i].y + 1);
+                ctx.stroke();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = width;
+                ctx.beginPath();
+                ctx.moveTo(screens[0].x, screens[0].y);
+                for (let i = 1; i < screens.length; i++) ctx.lineTo(screens[i].x, screens[i].y);
+                ctx.stroke();
+            };
+            const activeSol = multiSols[active.power];
+            if (activeSol && !activeSol.missed && activeSol.overrunPath && activeSol.overrunPath.length > 1) {
+                ctx.setLineDash([5, 6]);
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = 'rgba(244, 241, 234, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                const start = worldToScreen(activeSol.overrunPath[0]);
+                ctx.moveTo(start.x, start.y);
+                for (let i = 1; i < activeSol.overrunPath.length; i++) {
+                    const point = worldToScreen(activeSol.overrunPath[i]);
+                    ctx.lineTo(point.x, point.y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
             }
-            
-            if (solution.missed) {
-                ctx.fillStyle = 'rgba(255, 180, 80, 0.95)';
-                ctx.font = 'bold 13px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(solution.runsOff ? 'No make at this pace (ball runs off the scanned green)' : 'No make line at this pace', canvasWidth/2, 64);
+            const ordered = ready.filter(item => item.pace.power !== active.power).concat(ready.filter(item => item.pace.power === active.power));
+            for (const item of ordered) {
+                const path = item.sol.sinkPath.slice();
+                path[path.length - 1] = { x: holeMarker.x, z: holeMarker.z };
+                drawPath(path, item.pace.color, item.pace.power === active.power ? 5.5 : 3.25);
             }
-            if (solution.missed) return; // never draw a line that does not finish in the hole
-            if (sinkPath.length < 2) return;
-            if (!solution.missed) sinkPath[sinkPath.length - 1] = { x: holeMarker.x, z: holeMarker.z };
-            
+            if (!(activeSol && !activeSol.missed && activeSol.aimPoint)) return;
+            const aimScreen = worldToScreen(activeSol.aimPoint);
             const ballScreen = worldToScreen(ballMarker);
-            const holeScreen = worldToScreen(holeMarker);
-            const aimScreen = worldToScreen(solution.aimPoint);
-            
-            // Start-aim marker. The colored line is still the track that falls in the cup.
-            ctx.setLineDash([10, 6]);
-            ctx.strokeStyle = 'rgba(100, 200, 255, 0.85)';
-            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 5]);
+            ctx.strokeStyle = 'rgba(126, 203, 255, 0.95)';
+            ctx.lineWidth = 1.5;
             ctx.lineCap = 'round';
             ctx.beginPath();
             ctx.moveTo(ballScreen.x, ballScreen.y);
             ctx.lineTo(aimScreen.x, aimScreen.y);
             ctx.stroke();
             ctx.setLineDash([]);
-
-            ctx.fillStyle = 'rgba(100, 200, 255, 0.28)';
             ctx.beginPath();
-            ctx.arc(aimScreen.x, aimScreen.y, 14, 0, Math.PI * 2);
+            ctx.arc(aimScreen.x, aimScreen.y, 12, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(126, 203, 255, 0.22)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(100, 200, 255, 0.95)';
             ctx.lineWidth = 2;
+            ctx.strokeStyle = '#7ecbff';
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(aimScreen.x, aimScreen.y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(100, 200, 255, 1)';
+            ctx.arc(aimScreen.x, aimScreen.y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#7ecbff';
             ctx.fill();
-
-            ctx.fillStyle = 'rgba(100, 200, 255, 1)';
-            ctx.font = 'bold 11px sans-serif';
+            const labelY = aimScreen.y < 28 ? aimScreen.y + 26 : aimScreen.y - 18;
+            ctx.font = '700 11px -apple-system, BlinkMacSystemFont, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('AIM HERE', aimScreen.x, aimScreen.y - 20);
-            if (solution.aimOffset > 0.05) {
-                ctx.font = 'bold 10px sans-serif';
-                ctx.fillText(`${solution.aimOffset.toFixed(1)}m ${solution.offsetDir}`, aimScreen.x, aimScreen.y + 26);
-            }
-
-            // CONSOLE OVERLAY 3A: Draw OVERRUN path first (faded continuation past hole)
-            // Shows where ball would end if hole wasn't there - visualizes pace
-            if (solution.overrunPath && solution.overrunPath.length > 1) {
-                ctx.setLineDash([8, 4]);
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-                ctx.lineWidth = 3;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.beginPath();
-                const overrunStart = worldToScreen(solution.overrunPath[0]);
-                ctx.moveTo(overrunStart.x, overrunStart.y);
-                for (let i = 1; i < solution.overrunPath.length; i++) {
-                    const screen = worldToScreen(solution.overrunPath[i]);
-                    ctx.lineTo(screen.x, screen.y);
-                }
-                ctx.stroke();
-                ctx.setLineDash([]);
-                
-                // Label overrun distance
-                const overrunEnd = solution.overrunPath[solution.overrunPath.length - 1];
-                const overrunDist = distance(holeMarker, overrunEnd);
-                if (overrunDist > 0.3) { // Only label significant overrun
-                    const overrunEndScreen = worldToScreen(overrunEnd);
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-                    ctx.font = 'bold 9px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(`+${overrunDist.toFixed(1)}m past`, overrunEndScreen.x, overrunEndScreen.y - 8);
-                    
-                    // Draw X marker at true stop point
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(overrunEndScreen.x - 6, overrunEndScreen.y - 6);
-                    ctx.lineTo(overrunEndScreen.x + 6, overrunEndScreen.y + 6);
-                    ctx.moveTo(overrunEndScreen.x + 6, overrunEndScreen.y - 6);
-                    ctx.lineTo(overrunEndScreen.x - 6, overrunEndScreen.y + 6);
-                    ctx.stroke();
-                }
-            }
-            
-            // CONSOLE OVERLAY 3B: Draw the solid SINK path (colored by soft/hard)
-            const powerFraction = puttPower / 100;
-            
-            // Soft = warm colors (red/orange), thicker
-            // Hard = cool colors (green/cyan), thinner
-            let strokeColor, lineWidth;
-            if (powerFraction < 0.33) {
-                strokeColor = 'rgba(239, 68, 68, 0.95)'; // Red (soft)
-                lineWidth = 5;
-            } else if (powerFraction < 0.67) {
-                strokeColor = 'rgba(251, 191, 36, 0.95)'; // Yellow (medium)
-                lineWidth = 4;
-            } else {
-                strokeColor = 'rgba(34, 197, 94, 0.95)'; // Green (hard)
-                lineWidth = 3;
-            }
-            
-            // Draw shadow for sink path
-            ctx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
-            ctx.lineWidth = lineWidth + 2;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(ballScreen.x + 2, ballScreen.y + 2);
-            for (let i = 1; i < sinkPath.length; i++) {
-                const screen = worldToScreen(sinkPath[i]);
-                ctx.lineTo(screen.x + 2, screen.y + 2);
-            }
-            ctx.stroke();
-            
-            // Draw outer glow for sink path
-            ctx.strokeStyle = strokeColor.replace('0.95', '0.3');
-            ctx.lineWidth = lineWidth + 4;
-            ctx.beginPath();
-            ctx.moveTo(ballScreen.x, ballScreen.y);
-            for (let i = 1; i < sinkPath.length; i++) {
-                const screen = worldToScreen(sinkPath[i]);
-                ctx.lineTo(screen.x, screen.y);
-            }
-            ctx.stroke();
-            
-            // Draw main solid sink line
-            ctx.strokeStyle = strokeColor;
-            ctx.lineWidth = lineWidth;
-            ctx.beginPath();
-            ctx.moveTo(ballScreen.x, ballScreen.y);
-            for (let i = 1; i < sinkPath.length; i++) {
-                const screen = worldToScreen(sinkPath[i]);
-                ctx.lineTo(screen.x, screen.y);
-            }
-            ctx.stroke();
-            
-            // Label "SINK"
-            const sinkLabelIdx = Math.floor(sinkPath.length * 0.6);
-            if (sinkLabelIdx < sinkPath.length) {
-                const sinkLabelScreen = worldToScreen(sinkPath[sinkLabelIdx]);
-                ctx.fillStyle = strokeColor;
-                ctx.font = 'bold 11px sans-serif';
-                ctx.textAlign = 'center';
-                const label = powerFraction < 0.33 ? 'SOFT SINK' : 
-                             powerFraction > 0.67 ? 'FIRM SINK' : 'SINK';
-                ctx.fillText(label, sinkLabelScreen.x, sinkLabelScreen.y - 10);
-            }
-            
-            // CONSOLE OVERLAY: Speed beads along sink path
-            const beadInterval = Math.max(1, Math.floor(sinkPath.length / 15));
-            for (let i = 0; i < sinkPath.length; i += beadInterval) {
-                const screen = worldToScreen(sinkPath[i]);
-                const progress = i / (sinkPath.length - 1);
-                
-                // Bead size decreases along path (ball slowing)
-                const beadSize = 4 - progress * 2;
-                
-                // Bead color based on soft/hard
-                const beadColor = powerFraction < 0.5 ? 
-                    `rgba(255, 255, 255, ${0.8 - progress * 0.4})` :
-                    `rgba(200, 255, 200, ${0.8 - progress * 0.4})`;
-                
-                ctx.fillStyle = beadColor;
-                ctx.beginPath();
-                ctx.arc(screen.x, screen.y, beadSize, 0, Math.PI * 2);
-                ctx.fill();
-            }
-            
-            // Draw direction arrows at key points along sink path
-            const arrowIndices = [
-                Math.floor(sinkPath.length * 0.2),
-                Math.floor(sinkPath.length * 0.5),
-                Math.floor(sinkPath.length * 0.8)
-            ];
-            
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-            arrowIndices.forEach(idx => {
-                if (idx >= sinkPath.length - 1) return;
-                
-                const p1 = worldToScreen(sinkPath[idx]);
-                const p2 = worldToScreen(sinkPath[idx + 1]);
-                
-                const dx = p2.x - p1.x;
-                const dy = p2.y - p1.y;
-                const angle = Math.atan2(dy, dx);
-                
-                ctx.save();
-                ctx.translate(p1.x, p1.y);
-                ctx.rotate(angle);
-                
-                // Arrow with outline
-                ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(10, 0);
-                ctx.lineTo(0, -5);
-                ctx.lineTo(0, 5);
-                ctx.closePath();
-                ctx.stroke();
-                ctx.fill();
-                
-                ctx.restore();
-            });
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(8, 12, 10, 0.88)';
+            ctx.strokeText('AIM HERE', aimScreen.x, labelY);
+            ctx.fillStyle = '#7ecbff';
+            ctx.fillText('AIM HERE', aimScreen.x, labelY);
         }
 
         function renderHole(marker) {
@@ -1368,8 +1074,8 @@
             ctx.stroke();
             
             // Flag
-            ctx.fillStyle = '#ef4444';
-            ctx.strokeStyle = '#991b1b';
+            ctx.fillStyle = '#d7b56d';
+            ctx.strokeStyle = '#8d7340';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(screen.x, screen.y - 35);
@@ -1390,13 +1096,13 @@
             ctx.fill();
             
             // Glow
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
             ctx.beginPath();
             ctx.arc(screen.x, screen.y, 15, 0, Math.PI * 2);
             ctx.fill();
             
             // Ball
-            ctx.fillStyle = '#fbbf24';
+            ctx.fillStyle = '#f6f5f1';
             ctx.beginPath();
             ctx.arc(screen.x, screen.y, 12, 0, Math.PI * 2);
             ctx.fill();
@@ -1805,41 +1511,31 @@
                 if (s.lowM2 > 1) txt += `<br>Faint hatching = ${s.lowM2.toFixed(0)} m² where the scan doubled up; heights there are ±4 cm.`;
                 if (g.fromChecker) txt += `<br>Checker height maps are coarse and have no off-green mask; the PLY file gives a better map.`;
                 el.innerHTML = txt;
-                disc.innerHTML = '<strong>📡 Measured green:</strong> heights from your LiDAR scan (10 cm grid, lightly smoothed, real tilt kept). ' +
+                disc.innerHTML = '<strong>Measured green.</strong> Heights from your LiDAR scan, on a 10 cm grid, lightly smoothed, with the real tilt kept. ' +
                     'Top of the screen is the direction you faced when you started scanning. Putts stop at the edge of the scanned area. ' +
                     'Physics: rolling ball, 5/7 g slope pull, friction from the Stimp setting.';
             } else {
                 el.innerHTML = '';
-                disc.innerHTML = '<strong>⚠️ Simulated Green:</strong> This is a VIDEO GAME simulation with synthetic contours. Not measured from real greens. ' +
-                    'Putt physics: rolling ball, 5/7 g slope pull, friction from the Stimp setting. For practice visualization only.';
+                disc.innerHTML = '<strong>Practice green.</strong> These contours are synthetic, not measured from a course. ' +
+                    'Physics is a rolling ball: 5/7 g slope pull, and friction from the Stimp setting.';
             }
-            document.getElementById('header-badge').textContent = g.kind === 'grid' ? 'Real scan' : '3D Contour View';
+            document.getElementById('header-badge').textContent = g.name;
         }
 
         function updateUI() {
-            const hasMarkers = holeMarker && ballMarker;
-            document.getElementById('distance-section').style.display = hasMarkers ? 'block' : 'none';
-            const powerFraction = puttPower / 100;
-            let puttType = 'Soft';
-            if (powerFraction > 0.67) puttType = 'Hard';
-            else if (powerFraction > 0.33) puttType = 'Medium';
-            const sol = getSolution();
-            if (hasMarkers) {
-                const dist = distance(ballMarker, holeMarker);
-                document.getElementById('distance-value').textContent = dist.toFixed(1) + 'm';
-                const dh = (getHeight(holeMarker.x, holeMarker.z) - getHeight(ballMarker.x, ballMarker.z)) * 100;
-                const hill = Math.abs(dh) < 1 ? 'level' : (dh > 0 ? `${dh.toFixed(0)} cm uphill` : `${(-dh).toFixed(0)} cm downhill`);
-                document.getElementById('info-overlay').textContent =
-                    `${dist.toFixed(1)}m · ${hill} · ${puttType}` + (sol && !sol.missed ? ` (${sol.v0.toFixed(1)} m/s)` : '');
-            } else {
-                document.getElementById('info-overlay').textContent = placementMode ? `Tap the green to place the ${placementMode}` : 'Tap 🚩 Hole or ⚪ Ball, then tap the green';
-            }
-            document.getElementById('power-value').textContent = puttPower + '%';
-            const pace = paceForPower(puttPower);
-            document.getElementById('power-label').textContent = `${puttType} · rolls ~${pace < 0.15 ? 'to the cup' : pace.toFixed(1) + 'm past'}`;
+            const hasMarkers = !!(holeMarker && ballMarker);
+            document.getElementById('place-hole-btn').classList.toggle('is-on', placementMode === 'hole');
+            document.getElementById('place-ball-btn').classList.toggle('is-on', placementMode === 'ball');
+            const overlay = document.getElementById('info-overlay');
+            if (!hasMarkers || placementMode) {
+                overlay.style.display = 'block';
+                overlay.textContent = placementMode ? 'Tap the green to place the ' + placementMode : 'Choose Hole or Ball, then tap the green';
+            } else overlay.style.display = 'none';
+            if (hasMarkers) ensureMulti();
+            updateReadout();
             document.getElementById('stimp-value').textContent = stimp.toFixed(stimp % 1 ? 1 : 0);
-            document.getElementById('toggle-contours-btn').textContent = showContours ? 'Hide Contours' : 'Show Contours';
-            document.getElementById('toggle-line-btn').textContent = showLine ? 'Hide Line' : 'Show Line';
+            document.getElementById('toggle-contours-btn').textContent = showContours ? 'Hide contours' : 'Show contours';
+            document.getElementById('toggle-line-btn').textContent = showLine ? 'Hide lines' : 'Show lines';
             saveSimState();
             render();
         }
@@ -1896,12 +1592,12 @@
                 btn.onclick = onclick;
                 grid.appendChild(btn);
             };
-            realGreens.forEach(g => add('📡 ' + g.name, 'wide real', selectedPreset.id === g.id, () => selectGreen(g)));
+            realGreens.forEach(g => add(g.name, 'wide real', selectedPreset.id === g.id, () => selectGreen(g)));
             if (!realGreens.some(g => g.id === 'real-green-1')) {
-                add('📡 My green (Oct 19 scan)', 'wide real', false, () => loadRealGreen(true));
+                add('My green · Oct 19 scan', 'wide real', false, () => loadRealGreen(true));
             }
             PRESETS.forEach(p => add(p.name, '', selectedPreset.id === p.id, () => selectGreen(p)));
-            add('📂 Load scan file (PLY or height map)', 'wide', false, () => document.getElementById('scan-file').click());
+            add('Load scan file', 'wide', false, () => document.getElementById('scan-file').click());
         }
 
         function loadRealGreen(select) {
@@ -1998,8 +1694,24 @@
         document.getElementById('reset-btn').addEventListener('click', () => {
             holeMarker = null; ballMarker = null; placementMode = null; updateUI();
         });
-        document.getElementById('power-slider').addEventListener('input', (e) => { puttPower = parseInt(e.target.value); scheduleUI(); });
-        document.getElementById('stimp-slider').addEventListener('input', (e) => { stimp = parseFloat(e.target.value); scheduleUI(); });
+        document.getElementById('power-slider').addEventListener('input', (e) => {
+            puttPower = parseInt(e.target.value, 10);
+            if (ballMarker && holeMarker && !multiSols[activePace().power]) ensureMulti();
+            updateReadout();
+            render();
+            saveSimState();
+        });
+        let stimpTimer = null;
+        document.getElementById('stimp-slider').addEventListener('input', (e) => {
+            stimp = parseFloat(e.target.value);
+            document.getElementById('stimp-value').textContent = stimp.toFixed(stimp % 1 ? 1 : 0);
+            clearTimeout(stimpTimer);
+            stimpTimer = setTimeout(() => updateUI(), 90);
+        });
+        document.getElementById('sheet-toggle').addEventListener('click', () => {
+            const open = document.getElementById('controls').classList.toggle('is-open');
+            document.getElementById('sheet-toggle').textContent = open ? 'Hide green list' : 'Greens and display';
+        });
         document.getElementById('toggle-contours-btn').addEventListener('click', () => { showContours = !showContours; updateUI(); });
         document.getElementById('toggle-line-btn').addEventListener('click', () => { showLine = !showLine; updateUI(); });
         document.getElementById('fit-view-btn').addEventListener('click', () => { resetView(); updateUI(); });
@@ -2031,6 +1743,17 @@
             else if (want === 'preset') { loadRealGreen(false); applyUrlState(); }
             else loadRealGreen(true).then(() => applyUrlState());
         })();
+        window.__sim = {
+            get paceSols() { return multiSols; },
+            get lines() { return PACE_LINES; },
+            activePace,
+            get ball() { return ballMarker; },
+            get hole() { return holeMarker; },
+            worldToScreen,
+            get canvas() { return canvas; }
+        };
     </script>
+</body>
+    <script src="app.js"></script>
 </body>
 </html>

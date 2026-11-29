@@ -641,3 +641,23 @@ function greenBounds() {
             return g;
         }
 selectedPreset = PRESETS[1];
+
+// Test seam. Closes over the solver bindings so Node can drive them.
+// Does not change the physics.
+var PuttCore = {
+    get selectedPreset() { return selectedPreset; },
+    set selectedPreset(v) { selectedPreset = v; },
+    get stimp() { return stimp; },
+    set stimp(v) { stimp = v; },
+    get realGreens() { return realGreens; },
+    PRESETS: PRESETS,
+    solveAimAngle: solveAimAngle,
+    simulatePuttWithAim: simulatePuttWithAim,
+    distance: distance,
+    paceForPower: paceForPower,
+    loadHeightmapObject: loadHeightmapObject,
+    parsePLYPoints: parsePLYPoints,
+    pointsToHeightmap: pointsToHeightmap,
+    makeGridGreen: makeGridGreen
+};
+if (typeof globalThis !== 'undefined') globalThis.PuttCore = PuttCore;

@@ -2,265 +2,75 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c100e">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>PuttGuide Capture - Quick Check</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0a0a0a;
-            color: white;
-            min-height: 100vh;
-            padding: 16px;
-        }
-        
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        h1 {
-            font-size: 24px;
-            color: #22c55e;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .step {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .step-number {
-            display: inline-block;
-            background: #22c55e;
-            color: black;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 28px;
-            font-weight: bold;
-            margin-right: 8px;
-        }
-        
-        .step h2 {
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-        
-        .step p {
-            font-size: 14px;
-            line-height: 1.5;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 12px;
-        }
-        
-        .btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 12px;
-            display: block;
-            text-align: center;
-        }
-        
-        .btn-primary {
-            background: #22c55e;
-            color: black;
-        }
-        
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        #canvas-container {
-            background: #1a1a1a;
-            border-radius: 8px;
-            margin-top: 16px;
-            overflow: hidden;
-            display: none;
-            border: 2px solid #22c55e;
-        }
-        
-        canvas {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        
-        .status {
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 12px;
-            font-size: 14px;
-            text-align: center;
-        }
-        
-        .status-good {
-            background: rgba(34, 197, 94, 0.2);
-            border: 1px solid #22c55e;
-            color: #22c55e;
-        }
-        
-        .status-bad {
-            background: rgba(239, 68, 68, 0.2);
-            border: 1px solid #ef4444;
-            color: #ef4444;
-        }
-        
-        .status-warn {
-            background: rgba(251, 191, 36, 0.2);
-            border: 1px solid #fbbf24;
-            color: #fbbf24;
-        }
-        
-        /* display:none hides the picker on iPhone Safari */
-        #file-input {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            opacity: 0;
-            overflow: hidden;
-        }
-        
-        .checklist {
-            background: rgba(251, 191, 36, 0.1);
-            border: 1px solid #fbbf24;
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 12px;
-        }
-        
-        .checklist-title {
-            font-weight: bold;
-            color: #fbbf24;
-            margin-bottom: 8px;
-        }
-        
-        .checklist li {
-            font-size: 13px;
-            margin: 6px 0;
-            line-height: 1.4;
-        }
-        
-        .hidden {
-            display: none;
-        }
-        
-        .export-section {
-            margin-top: 20px;
-            padding: 20px;
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid #22c55e;
-            border-radius: 8px;
-        }
-        
-        .metric {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .metric:last-child {
-            border-bottom: none;
-        }
-        
-        .metric-label {
-            color: rgba(255, 255, 255, 0.7);
-        }
-        
-        .metric-value {
-            color: #22c55e;
-            font-weight: bold;
-        }
-        .hint {
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.65);
-            margin-top: 8px;
-        }
-    </style>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PuttGuide">
+    <title>PuttGuide</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+    <link rel="stylesheet" href="app.css">
+    <script>try{if(localStorage.getItem('puttguide.onboarded')!=='1')document.documentElement.classList.add('needs-onboarding');}catch(e){}</script>
 </head>
-<body>
-    <div class="container">
-        <h1>🏌️ Quick Scan Check</h1>
-        
-        <!-- Step 1: Upload -->
+<body data-tab="scan">
+    <div class="page">
+        <p class="eyebrow">On the green</p>
+        <h1>Scan check</h1>
+        <p class="lede">Open a Polycam PLY here before you leave. This page stays on the phone. Nothing is uploaded.</p>
+
         <div class="step" id="step-upload">
-            <h2><span class="step-number">1</span>Upload Your Scan</h2>
-            <p>After scanning with Polycam, export as PLY and open it here to check if you captured the green properly. This page runs on the phone. Nothing is uploaded.</p>
-            
-            <label class="btn btn-primary" id="upload-btn">📁 Choose PLY File
+            <h2><span class="step-number">1</span>Open the scan</h2>
+            <p>Export PLY from Polycam, then choose the file. Binary PLY is fine.</p>
+            <label class="btn btn-primary btn-block" id="upload-btn">Choose PLY file
                 <input type="file" id="file-input">
             </label>
-            <button class="btn btn-secondary" id="sample-good-btn" type="button">Try a sample green</button>
-            <button class="btn btn-secondary" id="sample-flat-btn" type="button">Try a flat sample</button>
-            <p class="hint">No file yet? Sample green is a gentle sidehill. Flat sample should show the red warning.</p>
-            
+            <button class="btn btn-secondary btn-block" id="sample-good-btn" type="button">Try a sample green</button>
+            <button class="btn btn-secondary btn-block" id="sample-flat-btn" type="button">Try a flat sample</button>
+            <p class="hint">The sample green is a gentle sidehill. The flat sample should show the warning.</p>
             <div class="checklist">
-                <div class="checklist-title">✓ Before Uploading:</div>
+                <div class="checklist-title">Before you upload</div>
                 <ul>
-                    <li>Walked ball → hole slowly (2-3 sec/meter)</li>
-                    <li>Made perpendicular pass (side to side)</li>
-                    <li>Exported from Polycam as PLY (binary is fine)</li>
+                    <li>Walk from the ball to the hole, slowly</li>
+                    <li>Cross the putt a second time</li>
+                    <li>Export PLY from Polycam</li>
                 </ul>
             </div>
         </div>
-        
-        <!-- Step 2: Processing -->
+
         <div class="step hidden" id="step-processing">
-            <h2><span class="step-number">2</span>Processing...</h2>
+            <h2><span class="step-number">2</span>Reading the scan</h2>
             <p id="process-status">Loading scan data...</p>
         </div>
-        
-        <!-- Step 3: Preview -->
+
         <div class="step hidden" id="step-preview">
-            <h2><span class="step-number">3</span>Scan Preview</h2>
-            <p>Here's what you captured. Check if the contours show real slope variation.</p>
-            
-            <div id="canvas-container">
+            <h2><span class="step-number">3</span>What was captured</h2>
+            <p>Contours should show the slope you felt underfoot.</p>
+            <div id="canvas-container" style="display:none">
                 <canvas id="preview-canvas"></canvas>
             </div>
-            
             <div id="scan-metrics" class="hidden">
                 <div class="metric">
-                    <span class="metric-label">Area Captured</span>
+                    <span class="metric-label">Area captured</span>
                     <span class="metric-value" id="metric-area">-</span>
                 </div>
                 <div class="metric">
-                    <span class="metric-label">Height Range</span>
+                    <span class="metric-label">Height range</span>
                     <span class="metric-value" id="metric-range">-</span>
                 </div>
                 <div class="metric">
-                    <span class="metric-label">Slope Detected</span>
+                    <span class="metric-label">Slope detected</span>
                     <span class="metric-value" id="metric-slope">-</span>
                 </div>
             </div>
-            
             <div id="result-status"></div>
-            
-            <button class="btn btn-primary hidden" id="download-btn" type="button">💾 Download Height Map</button>
-            <button class="btn btn-secondary" id="retry-btn" type="button">🔄 Try Another Scan</button>
+            <button class="btn btn-primary btn-block hidden" id="download-btn" type="button">Download height map</button>
+            <a class="btn btn-secondary btn-block" href="green-sim.html">Open in the simulator</a>
+            <button class="btn btn-quiet btn-block" id="retry-btn" type="button">Try another scan</button>
         </div>
     </div>
-
     <script>
         // Local Safari fixes: binary Polycam PLY, real 0-height cells, file picker, samples.
         // Build: 2026-10-18 ground-plane verdict fix
@@ -795,26 +605,26 @@
                 if (an.verdict === 'not-green') {
                     resultDiv.className = 'status status-bad';
                     resultDiv.innerHTML =
-                        '<strong>❌ Not a green: walls, furniture, or objects in the scan</strong><br>' +
+                        '<strong>Not a green.</strong> Walls, furniture, or objects are in the scan.<br>' +
                         'Found ' + an.reasons.join('; ') + '.<br>' +
-                        'Scan only the grass around the putt, walking slowly, and keep people, bags and the flagstick out of view.';
+                        'Scan only the grass around the putt, walking slowly, and keep people, bags, and the flagstick out of view.';
                 } else if (an.verdict === 'too-flat') {
                     resultDiv.className = 'status status-bad';
                     resultDiv.innerHTML =
-                        '<strong>⚠️ Too flat / not enough detail</strong><br>' +
+                        '<strong>Too flat.</strong> Not enough detail.<br>' +
                         'Height variation is only ' + (range * 100).toFixed(1) + ' cm.<br>' +
                         'Try scanning again before leaving the green.';
                 } else if (an.verdict === 'check') {
                     resultDiv.className = 'status status-warn';
                     resultDiv.innerHTML =
-                        '<strong>⚠️ Unusually large height change</strong><br>' +
+                        '<strong>Unusually large height change.</strong><br>' +
                         (range * 100).toFixed(1) + ' cm of variation is a lot for a putting green.<br>' +
                         'Check the contours for objects in the scan before you leave.';
                     document.getElementById('download-btn').classList.remove('hidden');
                 } else {
                     resultDiv.className = 'status status-good';
                     resultDiv.innerHTML =
-                        '<strong>✅ Good scan!</strong><br>' +
+                        '<strong>Good scan.</strong><br>' +
                         'Contours show ' + (range * 100).toFixed(1) + ' cm of variation, ' +
                         avgSlope.toFixed(1) + '% average slope.<br>' +
                         '<small>' + upNote + '</small>' +
@@ -836,7 +646,7 @@
                 var resultDiv = document.getElementById('result-status');
                 resultDiv.className = 'status status-bad';
                 resultDiv.innerHTML =
-                    '<strong>❌ Error processing scan</strong><br>' +
+                    '<strong>Error processing scan.</strong><br>' +
                     err.message + '<br>' +
                     'Try exporting from Polycam again.';
             }
@@ -942,5 +752,6 @@
             downloadHeightMap();
         });
     </script>
+    <script src="app.js"></script>
 </body>
 </html>

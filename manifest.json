@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "PuttGuide",
+  "short_name": "PuttGuide",
+  "description": "Putting aim from a scan you import. Place the ball and the hole, then read the make line.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c100e",
+  "theme_color": "#0c100e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

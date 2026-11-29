@@ -2,24 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c100e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PuttGuide" />
   <title>PuttGuide</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background:#0a0a0a; color:#fff; margin:0; padding:24px; }
-    h1 { color:#22c55e; }
-    a.card { display:block; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:18px; margin:12px 0; color:#fff; text-decoration:none; }
-    a.card strong { color:#22c55e; display:block; margin-bottom:6px; }
-    p { color:rgba(255,255,255,0.75); line-height:1.45; }
-  </style>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" />
+  <link rel="stylesheet" href="app.css" />
+  <script>try{if(localStorage.getItem('puttguide.onboarded')!=='1')document.documentElement.classList.add('needs-onboarding');}catch(e){}</script>
 </head>
-<body>
-  <h1>PuttGuide</h1>
-  <p>Daily build — capture check, green simulator, AR camera view.</p>
-  <a class="card" href="capture-mobile.html"><strong>On-green scan check</strong>Upload a Polycam PLY on the course. See contours and a Good / Too flat verdict before you leave.</a>
-  <a class="card" href="green-sim.html"><strong>My green (Oct 19 scan)</strong>Your real scanned green in the putt simulator. Pick a ball and hole and see the make line for your pace.</a>
-  <a class="card" href="ar-view.html"><strong>📷 AR camera view (beta)</strong>See the make line and AIM HERE on the real green through your camera. Tap the ball, then the hole.</a>
-  <a class="card" href="ar-view.html?mode=indoor"><strong>🏠 AR indoor test</strong>Try the camera view at home: two coins on the floor as ball and hole, with a practice slope applied.</a>
-  <a class="card" href="green-sim.html?green=preset"><strong>Green simulator</strong>Practice greens, or load a PLY scan or a height map from the scan check.</a>
+<body data-tab="home">
+  <main class="app-main home">
+    <p class="eyebrow">PuttGuide</p>
+    <h1>See the line.</h1>
+    <p class="lede">Make lines for a putt, from a LiDAR scan or a practice green. Built for your iPhone home screen.</p>
+    <a class="btn btn-primary btn-block" href="green-sim.html">Open your green</a>
+    <nav class="list" aria-label="Sections">
+      <a href="ar-view.html"><strong>Camera aim</strong><small>Tap the ball, then the hole</small></a>
+      <a href="capture-mobile.html"><strong>Scan check</strong><small>Polycam PLY, before you leave</small></a>
+      <a href="green-sim.html?green=preset"><strong>Practice greens</strong><small>Slopes, with no scan</small></a>
+      <a href="ar-view.html?mode=indoor"><strong>Indoor coin test</strong><small>Two coins on the floor</small></a>
+    </nav>
+    <p class="fine">Version 1 uses a scan you import and taps you place. It does not read the green live. In Safari, use Share, then Add to Home Screen.</p>
+  </main>
+  <script src="app.js"></script>
 </body>
 </html>
